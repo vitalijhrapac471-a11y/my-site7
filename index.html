@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ececec;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border: 1px solid #bdbdbd;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .author {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: moveText 4s infinite alternate;
+        }
+
+        @keyframes moveText {
+            0% {
+                transform: translateX(-20px);
+                color: darkgreen;
+            }
+            50% {
+                transform: scale(1.05);
+                color: darkblue;
+            }
+            100% {
+                transform: translateX(20px);
+                color: darkred;
+            }
+        }
+
+        .block {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #cfcfcf;
+            background-color: #f9f9f9;
+        }
+
+        button {
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border: 2px solid #999;
+            outline: none;
+        }
+
+        .valid {
+            background-color: #dff7df;
+            border-color: green;
+        }
+
+        .invalid {
+            background-color: #ffd6d6;
+            border-color: red;
+        }
+
+        .neutral {
+            background-color: #fff8cc;
+            border-color: orange;
+        }
+
+        small {
+            display: block;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+
+        #result, #formMessage {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Інтерактивна веб-сторінка</h1>
+
+    <div class="author">Храпач Віталій</div>
+
+    <div class="block">
+        <h3>Перевірка трьох завдань</h3>
+        <p>Натисни кнопку та дай відповіді.</p>
+        <button onclick="checkTasks()">Почати перевірку</button>
+        <p id="result"></p>
+    </div>
+
+    <div class="block">
+        <h3>Форма реєстрації</h3>
+
+        <form id="regForm">
+            <label for="login">Логін (не більше 10 символів)</label>
+            <input type="text" id="login" maxlength="10">
+            <small id="loginCount">0 / 10</small>
+
+            <label for="email">Email</label>
+            <input type="email" id="email">
+
+            <label for="age">Вік (від 6 до 17)</label>
+            <input type="number" id="age" min="6" max="17">
+
+            <label for="comment">Коментар (не більше 100 символів)</label>
+            <textarea id="comment" rows="4" maxlength="100"></textarea>
+            <small id="commentCount">0 / 100</small>
+
+            <button type="submit">Відправити</button>
+        </form>
+
+        <p id="formMessage"></p>
+    </div>
+</div>
+
+<script>
+    function checkTasks() {
+        alert("Три завдання:\\n1. Повідомлення з трьома завданнями\\n2. Анімація прізвища та імені\\n3. Форма реєстрації з перевіркою даних");
+
+        let count = 0;
+
+        if (confirm("1. Чи виконано перше завдання?")) {
+            count++;
+        }
+
+        if (confirm("2. Чи виконано друге завдання?")) {
+            count++;
+        }
+
+        if (confirm("3. Чи виконано третє завдання?")) {
+            count++;
+        }
+
+        let result = document.getElementById("result");
+
+        if (count === 3) {
+            result.textContent = "Виконано всі 3 завдання.";
+        } else if (count === 2) {
+            result.textContent = "Виконано 2 завдання з 3.";
+        } else if (count === 1) {
+            result.textContent = "Виконано 1 завдання з 3.";
+        } else {
+            result.textContent = "Не виконано жодного завдання.";
+        }
+    }
+
+    const login = document.getElementById("login");
+    const email = document.getElementById("email");
+    const age = document.getElementById("age");
+    const comment = document.getElementById("comment");
+    const loginCount = document.getElementById("loginCount");
+    const commentCount = document.getElementById("commentCount");
+    const form = document.getElementById("regForm");
+    const formMessage = document.getElementById("formMessage");
+
+    function setClass(element, className) {
+        element.classList.remove("valid", "invalid", "neutral");
+        element.classList.add(className);
+    }
+
+    function validateLogin() {
+        loginCount.textContent = login.value.length + " / 10";
+
+        if (login.value.length === 0) {
+            setClass(login, "neutral");
+            return false;
+        } else {
+            setClass(login, "valid");
+            return true;
+        }
+    }
+
+    function validateEmail() {
+        const pattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+        if (email.value.length === 0) {
+            setClass(email, "neutral");
+            return false;
+        } else if (pattern.test(email.value)) {
+            setClass(email, "valid");
+            return true;
+        } else {
+            setClass(email, "invalid");
+            return false;
+        }
+    }
+
+    function validateAge() {
+        let ageValue = Number(age.value);
+
+        if (age.value.length === 0) {
+            setClass(age, "neutral");
+            return false;
+        } else if (ageValue >= 6 && ageValue <= 17) {
+            setClass(age, "valid");
+            return true;
+        } else {
+            setClass(age, "invalid");
+            return false;
+        }
+    }
+
+    function validateComment() {
+        commentCount.textContent = comment.value.length + " / 100";
+
+        if (comment.value.length === 0) {
+            setClass(comment, "neutral");
+            return true;
+        } else {
+            setClass(comment, "valid");
+            return true;
+        }
+    }
+
+    login.addEventListener("input", validateLogin);
+    email.addEventListener("input", validateEmail);
+    age.addEventListener("input", validateAge);
+    comment.addEventListener("input", validateComment);
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let okLogin = validateLogin();
+        let okEmail = validateEmail();
+        let okAge = validateAge();
+        let okComment = validateComment();
+
+        if (okLogin && okEmail && okAge && okComment) {
+            formMessage.textContent = "Реєстрація пройшла успішно.";
+            formMessage.style.color = "green";
+        } else {
+            formMessage.textContent = "Є помилки у формі.";
+            formMessage.style.color = "red";
+        }
+    });
+</script>
+
+</body>
+</html>
